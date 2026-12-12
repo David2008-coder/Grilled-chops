@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>Grill Chops | Lagos Best Grill. Hot, Smoky, Ready In Minutes.</title>
+<meta name="description" content="Order smoky Lagos grill in 30 seconds. Chicken, suya, asun, fish and shawarma. Open daily 10am - 11pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#1c1b1a;--line:#2e2b28;--orange:#FF6B00;--yellow:#FFC300;--white:#fff;--muted:#bdb6ae}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+h1,h2,h3,.brand{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.1}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:50px;font-weight:800;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.fire{background:linear-gradient(135deg,var(--orange),#ff3d00);box-shadow:0 8px 26px rgba(255,107,0,.4)}
+.ghost{border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35)}
+.wa{background:#1faf54}
+.block{width:100%}
+
+/* top bar + header */
+.topbar{background:linear-gradient(90deg,var(--orange),var(--yellow));color:#161008;font-size:13px;font-weight:800}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+.topbar a{background:#121212;color:#fff;padding:7px 12px;border-radius:50px;white-space:nowrap}
+.top-actions{display:flex;gap:6px}
+header{position:sticky;top:0;z-index:40;background:rgba(18,18,18,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{font-size:26px}.brand span{color:var(--orange)}
+nav{display:flex;gap:22px;align-items:center;font-weight:600;font-size:14px}
+nav a.nl{display:none}
+nav a.nl:hover{color:var(--yellow)}
+header .btn{min-height:40px;padding:8px 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;background:#1a0f08}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-out forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#121212 4%,rgba(18,18,18,.72) 45%,rgba(18,18,18,.25))}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.ember{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px 3px var(--orange);z-index:1;opacity:0;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.9}100%{transform:translate(30px,-70vh);opacity:0}}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:96px}
+.pill{display:inline-block;background:rgba(0,0,0,.6);border:1px solid var(--yellow);color:var(--yellow);border-radius:50px;padding:6px 14px;font-size:13px;font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(40px,10.5vw,88px);max-width:900px;text-shadow:0 4px 30px #000}
+h1 em{font-style:normal;color:var(--orange);display:block}
+.hero p{font-size:clamp(16px,4.2vw,20px);max-width:560px;margin:14px 0 22px;color:#eee}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-btns .btn{flex:1;min-width:140px;max-width:220px}
+.rating{margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.stars{color:var(--yellow);font-size:20px;letter-spacing:2px}
+.sample{display:inline-block;border:1px dashed #8a8178;color:#cfc7be;border-radius:6px;font-size:10px;font-weight:700;padding:1px 6px;text-transform:uppercase;letter-spacing:.6px}
+
+section{padding:56px 0;scroll-margin-top:60px}
+h2{font-size:clamp(32px,7vw,48px);text-align:center}
+h2 span{color:var(--orange)}
+.sub{text-align:center;color:var(--muted);margin:8px 0 24px}
+
+/* filters + menu */
+.filters{position:sticky;top:59px;z-index:30;background:rgba(18,18,18,.96);padding:10px 0;margin-bottom:18px}
+.filters div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.filters div::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:8px 20px;border-radius:50px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)}
+.filters div::before,.filters div::after{content:"";margin:auto}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s;animation:in .35s ease both}
+.card:hover{transform:translateY(-5px);border-color:var(--orange)}
+.card[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.photo{position:relative;aspect-ratio:4/3;background:#241710;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .photo img{transform:scale(1.07)}
+.badge{position:absolute;top:12px;left:12px;background:var(--yellow);color:#161008;border-radius:50px;padding:5px 12px;font-size:12px;font-weight:800}
+.body{padding:16px;display:flex;flex-direction:column;flex:1}
+.body h3{font-size:22px}
+.body p{color:var(--muted);font-size:14px;margin:6px 0 12px;flex:1}
+.price{color:var(--yellow);font-size:22px;font-weight:800}
+.row{display:flex;gap:10px;margin-top:12px;align-items:center}
+.row .btn{flex:1;padding:10px}
+.qty{display:flex;align-items:center;background:#0e0e0e;border:1px solid var(--line);border-radius:50px}
+.qty button{width:40px;height:44px;font-size:20px;font-weight:800;color:var(--orange)}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+
+/* how, why, reviews */
+.alt{background:#181615;border-block:1px solid var(--line)}
+.tiles{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:26px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.icon{font-size:38px;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(255,107,0,.15);border:1px solid var(--orange)}
+.tile h3{font-size:20px;margin-bottom:6px}
+.tile p{color:var(--muted);font-size:14px}
+.num{color:var(--orange);font-weight:800;font-size:12px;letter-spacing:2px}
+.quote{text-align:left}.quote p{color:#eee;font-size:16px;margin:10px 0 14px}
+.band{position:relative;text-align:center;padding:80px 0;overflow:hidden;background:#1a0f08}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:rgba(12,8,5,.72)}
+.band .wrap{position:relative;z-index:1}
+
+footer{background:#0a0a0a;border-top:3px solid var(--orange);padding:44px 0 120px;font-size:14px}
+.cols{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer h3{font-size:18px;color:var(--yellow);margin-bottom:10px}
+footer a:hover{color:var(--orange)}
+.social{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.social a,.social button{border:1px solid var(--line);border-radius:50px;padding:10px 18px;font-weight:700}
+.credit{color:#8a837b;font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.credit a{text-decoration:underline}
+
+/* cart */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;min-height:58px;padding:10px 20px}
+.fab b{background:#fff;color:var(--orange);border-radius:50px;min-width:26px;padding:1px 7px}
+.fab.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.12)}}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;opacity:0;visibility:hidden;transition:.25s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#161514;z-index:70;transform:translateX(100%);visibility:hidden;transition:.3s;display:flex;flex-direction:column}
+.open .overlay{opacity:1;visibility:visible}
+.open .drawer{transform:none;visibility:visible}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.close{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:22px}
+.dbody{overflow-y:auto;padding:16px;flex:1;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.line{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:60px;height:60px;border-radius:12px;object-fit:cover;background:#241710}
+.line h4{font-size:14px}
+.line .price{font-size:14px}
+.line .qty button{height:36px;width:34px}
+.remove{color:#ff8f73;font-size:12px;text-decoration:underline;margin-left:8px;padding:6px}
+.group{margin-top:20px}
+.group>strong{display:block;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choices label{border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer}
+.choices input{position:absolute;opacity:0}
+.choices label:has(input:checked){border-color:var(--orange);background:rgba(255,107,0,.14)}
+.choices label:has(input:focus-visible){outline:3px solid var(--yellow)}
+.field{width:100%;background:#0e0e0e;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px;font-size:16px}
+.note{font-size:13px;color:var(--yellow);margin-top:8px}
+.summary{background:var(--card);border-radius:14px;padding:14px;margin:18px 0 12px}
+.summary div{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+.summary .total{color:#fff;font-weight:800;font-size:20px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.error{color:#ff8f73;font-weight:700;font-size:14px;margin-bottom:8px}
+.center{text-align:center;padding:36px 4px}
+.center .big{font-size:70px}
+.center h3{font-size:30px;margin:8px 0}
+.center p{color:var(--muted);margin-bottom:14px}
+.center .btn{margin-top:8px}
+.receipt{text-align:left;background:var(--card);border-radius:12px;padding:14px;font-size:13px;white-space:pre-wrap;margin:16px 0}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#fff;color:#111;font-weight:700;font-size:14px;border-radius:50px;padding:10px 18px;z-index:80;opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:92%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.chip{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
+.chip img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#241710}
+.has-shot{overflow:hidden;padding-top:0}
+.shot{width:calc(100% + 48px);max-width:none;margin:0 -24px;height:170px;object-fit:cover;background:#241710}
+.has-shot .icon{position:relative;margin-top:-38px;background:#2a1a0f}
+.quote .shot{margin-bottom:16px}
+footer{position:relative;overflow:hidden}
+.footbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16}
+footer .wrap{position:relative}
+
+@media(min-width:800px){nav a.nl{display:inline}.hero .wrap{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>🔥 Open Today Till 11pm - Lagos</span>
+    <span class="top-actions">
+      <a href="tel:+2348035437629">📞 Call Now</a>
+      <a href="https://wa.me/2348035437629" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#home" class="brand">Grill <span>Chops</span></a>
+    <nav>
+      <a class="nl" href="#menu">Menu</a>
+      <a class="nl" href="#how">How It Works</a>
+      <a class="nl" href="#reviews">Reviews</a>
+      <a class="btn fire" href="#menu">Order Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?auto=format&fit=crop&w=1600&q=75" alt="Chicken grilling over fire" fetchpriority="high">
+    <i class="ember" style="left:12%;animation-duration:6s"></i>
+    <i class="ember" style="left:34%;animation-duration:8s;animation-delay:2s"></i>
+    <i class="ember" style="left:58%;animation-duration:7s;animation-delay:1s"></i>
+    <i class="ember" style="left:76%;animation-duration:9s;animation-delay:3s"></i>
+    <i class="ember" style="left:90%;animation-duration:6.5s;animation-delay:4s"></i>
+    <div class="wrap">
+      <span class="pill">Real charcoal · Delivered hot</span>
+      <h1>Lagos Best Grill. <em>Hot, Smoky, Ready In Minutes.</em></h1>
+      <p>No more calling 5 times. Order in 30 seconds, pay with Paystack, we deliver hot.</p>
+      <div class="hero-btns">
+        <a class="btn fire" href="#menu">Order Now 🔥</a>
+        <a class="btn ghost" href="#menu">View Menu</a>
+      </div>
+      <div class="rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span>4.9 · 2,000+ Happy Customers</span>
+        <span class="sample">Sample figures</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Fresh Off <span>The Fire</span></h2>
+      <p class="sub">Free delivery on orders above ₦20,000</p>
+      <div class="filters"><div id="filters" role="group" aria-label="Filter menu"></div></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="how" class="alt">
+    <div class="wrap">
+      <h2>How It <span>Works</span></h2>
+      <div class="tiles">
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1636301175138-08aba8191957?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Food cooking on a grill" loading="lazy"><div class="icon">🍗</div><span class="num">STEP 1</span><h3>Pick Your Grill</h3><p>Tap Add to Cart on anything that makes your mouth water.</p></div>
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1556742521-9713bf272865?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Paying with a phone" loading="lazy"><div class="icon">💳</div><span class="num">STEP 2</span><h3>Pay With Paystack or Pay on Delivery</h3><p>Choose what suits you. Delivery or pickup.</p></div>
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Delivery rider at night" loading="lazy"><div class="icon">🛵</div><span class="num">STEP 3</span><h3>We Deliver Hot Till 11pm</h3><p>We call to confirm, then your grill is on the way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Why <span>Grill Chops</span></h2>
+      <div class="tiles">
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Meat on a flaming grill" loading="lazy"><div class="icon">⚡</div><h3>Hot &amp; Fast</h3><p>Off the grill and on the road in minutes.</p></div>
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1496483353456-90997957cf99?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Fire glowing at night" loading="lazy"><div class="icon">🌙</div><h3>Open Till 11pm</h3><p>Late hunger? We are still grilling.</p></div>
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1621851709622-e19c9a4f0cc5?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Burning charcoal" loading="lazy"><div class="icon">🔥</div><h3>Real Charcoal</h3><p>That smoky taste gas can never give you.</p></div>
+        <div class="tile has-shot"><img class="shot" src="https://images.unsplash.com/photo-1599050751795-6cdaafbc2319?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Contactless card payment" loading="lazy"><div class="icon">🔒</div><h3>Secure Paystack Payment</h3><p>Card or transfer, processed by Paystack.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <img src="https://images.unsplash.com/photo-1697384877111-b62a0d6ab716?auto=format&fit=crop&w=1400&q=70" alt="Cook working at an open grill" loading="lazy">
+    <div class="wrap">
+      <h2>The Fire Is <span>Already Hot</span></h2>
+      <p class="sub" style="color:#eee">Kitchen open daily, 10am to 11pm.</p>
+      <a class="btn fire" href="#menu">Order Now 🔥</a>
+    </div>
+  </div>
+
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <h2>Lagos <span>Talks</span></h2>
+      <p class="sub">Example wording only. Replace with real customer reviews before launch.</p>
+      <div class="tiles">
+        <div class="tile quote has-shot"><img class="shot" src="https://images.unsplash.com/photo-1603088549155-6ae9395b928f?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Meat skewers on charcoal" loading="lazy"><div class="stars">★★★★★</div><p>"Best suya I have had this side of Lagos. The yaji is correct!"</p><span class="sample">Sample review · Yaba</span></div>
+        <div class="tile quote has-shot"><img class="shot" src="https://images.unsplash.com/photo-1572195577046-2f25894c06fc?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Rider delivering on a scooter" loading="lazy"><div class="stars">★★★★★</div><p>"I ordered at 10:30pm and my food still came hot."</p><span class="sample">Sample review · Lekki</span></div>
+        <div class="tile quote has-shot"><img class="shot" src="https://images.unsplash.com/photo-1760888549280-4aef010720bd?auto=format&amp;fit=crop&amp;w=600&amp;q=70" alt="Ordering food on a phone" loading="lazy"><div class="stars">★★★★★</div><p>"No more calling and calling. I tap, I pay, food arrives."</p><span class="sample">Sample review · Ikeja</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img class="footbg" src="https://images.unsplash.com/photo-1632158929962-a929c9e87570?auto=format&amp;fit=crop&amp;w=1400&amp;q=70" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="brand">Grill <span>Chops</span></div><p>Hot, Smoky, Ready In Minutes.</p></div>
+      <div><h3>Opening Hours</h3><p>Mon - Sun<br>10am - 11pm</p></div>
+      <div><h3>Find Us</h3><p>Lagos, Nigeria<br><a href="tel:+2348035437629">+234 803 543 7629</a></p>
+        <div class="social">
+          <a href="https://wa.me/2348035437629" target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" id="instagram">Instagram</button>
+        </div>
+      </div>
+    </div>
+    <p class="credit">© <span id="year"></span> Grill Chops. Photos are for illustration: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>; turkey legs by Sarah Pflug (<a href="https://www.shopify.com/stock-photos/photos/turkey-legs-on-bbq" target="_blank" rel="noopener">Burst</a>); peppered snails from <a href="https://commons.wikimedia.org/wiki/File:Pepper_Snail_delicacy.jpg" target="_blank" rel="noopener">Wikimedia Commons (author and licence)</a>.</p>
+  </div>
+</footer>
+
+<button type="button" class="btn fire fab" id="fab" aria-label="Open cart">🛒 <b id="count">0</b> <span id="fabTotal">₦0</span></button>
+<div class="toast" id="toast" role="status"></div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
+  <div class="dhead"><h3>Your Order</h3><button type="button" class="close" id="close" aria-label="Close cart">✕</button></div>
+  <div class="dbody" id="dbody">
+    <div id="empty" class="center">
+      <div class="big">🍗</div><h3>Cart is empty</h3><p>The grill is waiting for you.</p>
+      <button type="button" class="btn fire" data-browse>View Menu</button>
+    </div>
+
+    <form id="checkout" novalidate>
+      <div id="lines"></div>
+
+      <div class="group"><strong>How do you want it?</strong>
+        <div class="choices">
+          <label><input type="radio" name="mode" value="Delivery" checked>🛵 Delivery</label>
+          <label><input type="radio" name="mode" value="Pickup">🏃 Pickup</label>
+        </div>
+      </div>
+
+      <div class="group"><strong>Your details</strong>
+        <input class="field" name="name" placeholder="Name" aria-label="Name" autocomplete="name">
+        <input class="field" name="phone" type="tel" placeholder="Phone (e.g. 0803 000 0000)" aria-label="Phone" autocomplete="tel">
+        <textarea class="field" name="address" rows="2" placeholder="Delivery address" aria-label="Delivery address" autocomplete="street-address"></textarea>
+      </div>
+
+      <div class="group"><strong>Payment</strong>
+        <div class="choices">
+          <label><input type="radio" name="pay" value="Paystack" checked>💳 Paystack</label>
+          <label><input type="radio" name="pay" value="Pay on Delivery">💵 <span id="codText">Pay on Delivery</span></label>
+        </div>
+        <input class="field" name="email" type="email" placeholder="Email (for your Paystack receipt)" aria-label="Email" autocomplete="email" style="margin-top:8px" hidden>
+        <p class="note" id="demoNote" hidden>Demo mode: Paystack is not connected yet. No money will be taken.</p>
+      </div>
+
+      <div class="summary">
+        <strong>Order Summary</strong>
+        <div><span>Subtotal</span><span id="sub"></span></div>
+        <div><span>Delivery fee</span><span id="fee"></span></div>
+        <div class="total"><span>Total</span><span id="total"></span></div>
+      </div>
+      <p class="note" id="freeNote" style="margin-bottom:10px"></p>
+      <p class="note" id="closedNote" style="margin-bottom:10px" hidden>We are closed right now (open 10am - 11pm). We will confirm your order when we open.</p>
+      <p class="error" id="error" role="alert"></p>
+      <button type="submit" class="btn fire block" id="place">Checkout</button>
+    </form>
+
+    <div id="success" class="center" hidden>
+      <div class="big">🔥</div>
+      <h3>Order Received!</h3>
+      <p><strong>Your grill is on fire. We will call you to confirm.</strong></p>
+      <p class="note">One last tap: send your order on WhatsApp so the kitchen gets it.</p>
+      <div class="receipt" id="receipt"></div>
+      <a class="btn wa block" id="sendWa" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+      <button type="button" class="btn ghost block" data-browse>Order Something Else</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+/* ===== SETTINGS: edit these ===== */
+const CONFIG = {
+  paystackPublicKey: "",   // paste your pk_test_... or pk_live_... key here. NEVER put a secret key (sk_) in this file.
+  instagramUrl: "",        // e.g. "https://instagram.com/yourhandle"
+  whatsapp: "2348035437629",
+  deliveryFee: 1500,
+  freeAbove: 20000
+};
+
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=75`;
+const MENU = [
+  {id:"full",name:"Full Grilled Chicken",price:12500,cat:"Chicken",desc:"Smoky, juicy, with pepper sauce",img:U("1598515214211-89d3c73ae83b")},
+  {id:"half",name:"Half Grilled Chicken",price:6500,cat:"Chicken",desc:"Same smoky goodness, perfect for one",img:U("1600555379765-f82335a7b1b0")},
+  {id:"suya",name:"Suya Platter",price:8000,cat:"Suya",badge:"Popular",desc:"Spicy beef suya with onions and yaji",img:U("1636301175218-6994458a4b0a")},
+  {id:"asun",name:"Asun",price:7500,cat:"Suya",desc:"Spicy grilled goat meat, Lagos style",img:U("1696385793103-71f51f6fd3b7")},
+  {id:"turkey",name:"Grilled Turkey Wings (2pcs)",price:9000,cat:"Turkey",desc:"Big, charred and dripping with flavour",img:"https://burst.shopifycdn.com/photos/turkey-legs-on-bbq.jpg?width=925&format=pjpg&exif=0&iptc=0"},
+  {id:"fish",name:"Grilled Croaker Fish",price:11000,cat:"Fish",desc:"Whole croaker, spiced and fire-grilled",img:U("1765265432607-cdc1060294ba")},
+  {id:"shawarma",name:"Chicken Shawarma",price:5500,cat:"Shawarma",desc:"Loaded, creamy and wrapped warm",img:U("1529006557810-274b9b2fc783")},
+  {id:"mixed",name:"Mixed Grill Platter",price:18000,cat:"Chicken",badge:"★ Best Seller · Popular",desc:"For 2-3 people. The whole fire on one tray",img:U("1555939594-58d7cb561ad1")},
+  {id:"snails",name:"Peppered Snails (6pcs)",price:6000,cat:"Sides",desc:"Tender snails tossed in hot pepper",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pepper%20Snail%20delicacy.jpg?width=720"},
+  {id:"corn",name:"Grilled Corn + Chicken",price:5000,cat:"Chicken",desc:"Street-side combo done right",img:U("1685798830572-f07ff7635774")},
+  {id:"chips",name:"Chips + Grilled Chicken",price:7000,cat:"Chicken",desc:"Crispy chips with smoky chicken",img:U("1653982151807-a2ee87286ae1")},
+  {id:"sauce",name:"Extra Pepper Sauce",price:1000,cat:"Sides",desc:"Because one is never enough",img:U("1734989435134-7e4885259231")}
+];
+const THUMBS = {All:"mixed",Chicken:"full",Suya:"suya",Turkey:"turkey",Fish:"fish",Shawarma:"shawarma",Sides:"snails"};
+const CATS = ["All","Chicken","Suya","Turkey","Fish","Shawarma","Sides"];
+
+const $ = id => document.getElementById(id);
+const naira = n => "₦" + n.toLocaleString("en-NG");
+const find = id => MENU.find(m => m.id === id);
+const form = $("checkout");
+let cart = {};
+let busy = false;
+try {
+  const saved = JSON.parse(localStorage.getItem("grillchops-cart") || "{}");
+  for (const [id,q] of Object.entries(saved || {})) if (find(id) && Number.isInteger(q) && q > 0) cart[id] = Math.min(q,50);
+} catch (e) {}
+
+/* ===== Menu ===== */
+$("grid").innerHTML = MENU.map(m => `
+  <article class="card" data-id="${m.id}" data-cat="${m.cat}">
+    <div class="photo"><img src="${m.img}" alt="${m.name}" loading="lazy">${m.badge ? `<span class="badge">${m.badge}</span>` : ""}</div>
+    <div class="body">
+      <h3>${m.name}</h3><p>${m.desc}</p>
+      <div class="price">${naira(m.price)}</div>
+      <div class="row">
+        <div class="qty">
+          <button type="button" data-step="-1" aria-label="Fewer ${m.name}">−</button><span>1</span>
+          <button type="button" data-step="1" aria-label="More ${m.name}">+</button>
+        </div>
+        <button type="button" class="btn fire" data-add>Add to Cart</button>
+      </div>
+    </div>
+  </article>`).join("");
+
+$("filters").innerHTML = CATS.map(c => `<button type="button" class="chip" data-filter="${c}" aria-pressed="${c === "All"}"><img src="${find(THUMBS[c]).img}" alt="">${c}</button>`).join("");
+$("filters").addEventListener("click", e => {
+  const chip = e.target.closest("[data-filter]");
+  if (!chip) return;
+  const cat = chip.dataset.filter;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip));
+  document.querySelectorAll(".card").forEach(c => c.hidden = cat !== "All" && c.dataset.cat !== cat);
+});
+
+$("grid").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const out = card.querySelector(".qty span");
+  const step = e.target.closest("[data-step]");
+  if (step) out.textContent = Math.min(20, Math.max(1, +out.textContent + +step.dataset.step));
+  if (e.target.closest("[data-add]")) {
+    const id = card.dataset.id;
+    cart[id] = Math.min(50, (cart[id] || 0) + +out.textContent);
+    toast(`🔥 ${out.textContent} × ${find(id).name} added`);
+    out.textContent = 1;
+    showView();
+    render();
+    $("fab").classList.remove("bump"); void $("fab").offsetWidth; $("fab").classList.add("bump");
+  }
+});
+
+/* ===== Cart ===== */
+function totals() {
+  let sub = 0, count = 0;
+  for (const [id,q] of Object.entries(cart)) { sub += find(id).price * q; count += q; }
+  const delivery = form.elements.mode.value === "Delivery";
+  const fee = !count || !delivery || sub > CONFIG.freeAbove ? 0 : CONFIG.deliveryFee;
+  return { sub, count, fee, total: sub + fee, delivery };
+}
+
+function render() {
+  const t = totals();
+  try { localStorage.setItem("grillchops-cart", JSON.stringify(cart)); } catch (e) {}
+  $("count").textContent = t.count;
+  $("fabTotal").textContent = naira(t.total);
+  $("lines").innerHTML = Object.entries(cart).map(([id,q]) => { const m = find(id); return `
+    <div class="line" data-id="${id}">
+      <img src="${m.img}" alt="">
+      <div><h4>${m.name}</h4><span class="price">${naira(m.price * q)}</span><button type="button" class="remove" data-remove>Remove</button></div>
+      <div class="qty"><button type="button" data-change="-1" aria-label="Decrease">−</button><span>${q}</span><button type="button" data-change="1" aria-label="Increase">+</button></div>
+    </div>`; }).join("");
+  $("sub").textContent = naira(t.sub);
+  $("fee").textContent = !t.delivery ? "Pickup: ₦0" : t.fee ? naira(t.fee) : "FREE 🎉";
+  $("total").textContent = naira(t.total);
+  $("freeNote").textContent = !t.delivery ? "" : t.sub > CONFIG.freeAbove
+    ? "You have unlocked free delivery!"
+    : `Add more than ${naira(CONFIG.freeAbove - t.sub)} for free delivery.`;
+  const online = form.elements.pay.value === "Paystack";
+  form.elements.address.hidden = !t.delivery;
+  form.elements.email.hidden = !(online && CONFIG.paystackPublicKey);
+  $("demoNote").hidden = !(online && !CONFIG.paystackPublicKey);
+  $("codText").textContent = t.delivery ? "Pay on Delivery" : "Pay at Pickup";
+  const hour = +new Intl.DateTimeFormat("en-GB", { hour:"2-digit", hourCycle:"h23", timeZone:"Africa/Lagos" }).format(new Date());
+  $("closedNote").hidden = hour >= 10 && hour < 23;
+  $("place").textContent = online ? `Checkout · Pay ${naira(t.total)}` : `Checkout · ${naira(t.total)}`;
+  if ($("success").hidden) { form.hidden = !t.count; $("empty").hidden = !!t.count; }
+}
+
+function showView() { $("success").hidden = true; $("error").textContent = ""; }
+
+$("lines").addEventListener("click", e => {
+  const line = e.target.closest(".line");
+  if (!line) return;
+  const id = line.dataset.id, change = e.target.closest("[data-change]");
+  if (change) cart[id] = Math.min(50, cart[id] + +change.dataset.change);
+  if (e.target.closest("[data-remove]") || cart[id] < 1) delete cart[id];
+  render();
+});
+form.addEventListener("change", render);
+
+function openCart() { render(); document.body.classList.add("open","locked"); $("close").focus(); }
+function closeCart() {
+  document.body.classList.remove("open","locked");
+  if (!$("success").hidden) { showView(); render(); }
+  $("fab").focus();
+}
+$("fab").addEventListener("click", openCart);
+$("close").addEventListener("click", closeCart);
+$("overlay").addEventListener("click", closeCart);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("open")) closeCart(); });
+document.querySelectorAll("[data-browse]").forEach(b => b.addEventListener("click", () => { closeCart(); $("menu").scrollIntoView(); }));
+
+/* ===== Checkout ===== */
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (busy) return;
+  const t = totals();
+  const f = Object.fromEntries(new FormData(form));
+  for (const k of ["name","phone","address","email"]) f[k] = (f[k] || "").trim();
+  const fail = (msg, field) => { $("error").textContent = msg; form.elements[field].focus(); };
+  if (!t.count) return;
+  if (f.name.length < 2) return fail("Please enter your name.", "name");
+  if (!/^(\+?234|0)[789]\d{9}$/.test(f.phone.replace(/[\s-]/g,""))) return fail("Enter a valid Nigerian phone number.", "phone");
+  if (t.delivery && f.address.length < 6) return fail("Please enter your delivery address.", "address");
+  $("error").textContent = "";
+
+  const order = {
+    ref: "GC-" + Date.now().toString(36).toUpperCase(),
+    items: Object.entries(cart).map(([id,q]) => `${q} x ${find(id).name} - ${naira(find(id).price * q)}`),
+    ...f, ...t
+  };
+
+  if (f.pay !== "Paystack") return finish(order, f.pay === "Pay on Delivery" && !t.delivery ? "Pay at pickup" : "Pay on delivery");
+  if (!CONFIG.paystackPublicKey) return finish(order, "Paystack (DEMO - NOT PAID)");
+
+  if (!/^\S+@\S+\.\S+$/.test(f.email)) return fail("Enter your email for the Paystack receipt.", "email");
+  if (!window.PaystackPop) { $("error").textContent = "Paystack did not load. Check your internet or choose Pay on Delivery."; return; }
+  busy = true;
+  const done = msg => { busy = false; if (msg) $("error").textContent = msg; };
+  try {
+    new PaystackPop().newTransaction({
+      key: CONFIG.paystackPublicKey,
+      email: f.email,
+      amount: t.total * 100,          // kobo
+      currency: "NGN",
+      reference: order.ref,
+      onSuccess: tx => { done(); finish(order, `Paystack, reference ${tx.reference} (please verify)`); },
+      onCancel: () => done("Payment cancelled. Your cart is still here."),
+      onError: () => done("Payment could not start. Please try again.")
+    });
+  } catch (err) { done("Payment could not start. Please try again."); }
+});
+
+function finish(o, payment) {
+  const text = [
+    `NEW ORDER ${o.ref} - Grill Chops`, "", ...o.items, "",
+    `Subtotal: ${naira(o.sub)}`, `Delivery fee: ${naira(o.fee)}`, `TOTAL: ${naira(o.total)}`, "",
+    `Name: ${o.name}`, `Phone: ${o.phone}`,
+    o.delivery ? `Deliver to: ${o.address}` : "PICKUP",
+    `Payment: ${payment}`
+  ].join("\n");
+  $("receipt").textContent = text;
+  $("sendWa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  form.hidden = true; $("empty").hidden = true; $("success").hidden = false;
+  cart = {};
+  render();
+  document.body.classList.add("open","locked");
+  $("dbody").scrollTop = 0;
+}
+
+/* ===== Extras ===== */
+let timer;
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => $("toast").classList.remove("show"), 2200);
+}
+$("instagram").addEventListener("click", () => {
+  if (CONFIG.instagramUrl) window.open(CONFIG.instagramUrl, "_blank", "noopener");
+  else toast("Instagram page coming soon");
+});
+$("year").textContent = new Date().getFullYear();
+render();
+</script>
+<script src="https://js.paystack.co/v2/inline.js" async></script>
+</body>
+</html>
